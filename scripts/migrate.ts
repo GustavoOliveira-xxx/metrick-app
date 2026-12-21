@@ -88,8 +88,8 @@ async function main() {
     const refs = JSON.parse(readFileSync(join(ROOT, 'data/seed/cost-references.json'), 'utf8'));
     for (const ref of refs) {
       await q(`INSERT INTO cost_parameter_version(method_code,region_id,version,params,evidence_type,source,valid_from,valid_to,status,published_at)
-        SELECT $1,$2,1,$3::jsonb,'REFERENCE',$4,DATE '2026-12-21',$5::date,'PUBLISHED',now()
-        WHERE NOT EXISTS (SELECT 1 FROM cost_parameter_version WHERE method_code=$1 AND (region_id=$2 OR region_id IS NULL))
+        SELECT $1::varchar(48),$2::bigint,1,$3::jsonb,'REFERENCE',$4::text,DATE '2026-12-21',$5::date,'PUBLISHED',now()
+        WHERE NOT EXISTS (SELECT 1 FROM cost_parameter_version WHERE method_code=$1::varchar(48) AND (region_id=$2::bigint OR region_id IS NULL))
         ON CONFLICT DO NOTHING`, [ref.method,pilotId,JSON.stringify(ref.params),ref.source,ref.until ?? null]);
     }
   }
