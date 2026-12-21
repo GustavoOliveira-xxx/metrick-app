@@ -1,0 +1,46 @@
+{
+  "name": "metrick",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MetriCK — Inteligência em cada trajeto (Conscious Knowledge)",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch --env-file-if-exists=.env scripts/dev-server.ts\" \"vite\"",
+    "dev:api": "tsx --env-file-if-exists=.env scripts/dev-server.ts",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "vercel-build": "tsx scripts/migrate.ts && vite build",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "data:transit": "tsx scripts/build-transit.ts",
+    "admin:create": "tsx --env-file-if-exists=.env scripts/create-admin.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@vercel/functions": "^4.0.6",
+    "bcryptjs": "^3.0.3",
+    "maplibre-gl": "^6.23.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "@vercel/node": "^42.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,69 @@
+# Atualiza os dados oficiais do MetriCK: GTFS ARTESP, tarifas EMTU e preços ANP.
+# Roda toda semana e sob demanda (aba Actions ou botão "Atualizar dados" no painel administrativo).
+# Se algo mudou, grava os novos arquivos no repositório; a Vercel publica a nova versão e a
+# etapa de build (scripts/migrate.ts) importa tarifas e combustíveis no banco com checksum e histórico.
+name: Atualizar dados
+
+on:
+  schedule:
+    - cron: '17 10 * * 1'   # segundas, 07:17 em Brasília
+  workflow_dispatch:
+    inputs:
+      gtfs_url:
+        description: 'URL oficial do GTFS (opcional; padrão: catálogo de dados abertos da ARTESP)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependências
+        run: |
+          npm ci
+          pip install openpyxl==3.1.5
+
+      - name: Rede de transporte (GTFS ARTESP)
+        env:
+          GTFS_URL: ${{ github.event.inputs.gtfs_url }}
+        run: |
+          if [ -n "$GTFS_URL" ]; then npm run data:transit -- --url "$GTFS_URL"; else npm run data:transit; fi
+
+      - name: Tarifas oficiais (EMTU/ARTESP)
+        continue-on-error: true
+        run: python3 data/scripts/fetch_emtu_fares.py data/artifacts/routing_extent.json data/artifacts/emtu_fares.json
+
+      - name: Preços de combustíveis (ANP)
+        continue-on-error: true
+        run: python3 data/scripts/fetch_anp_prices.py data/artifacts/municipalities.json data/artifacts/anp_prices.json
+
+      - name: Testes
+        run: npm test
+
+      - name: Gravar alterações
+        run: |
+          if git diff --quiet -- data/; then echo "Sem mudanças nas fontes."; exit 0; fi
+          git config user.name "metrick-dados"
+          git config user.email "metrick-dados@users.noreply.github.com"
+          git add data/runtime data/artifacts/emtu_fares.json data/artifacts/anp_prices.json
+          git commit -m "Dados: atualização automática $(date -u +%Y-%m-%d)"
+          git push

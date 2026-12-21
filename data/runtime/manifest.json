@@ -1,0 +1,34 @@
+{
+  "transit": {
+    "ARTESP_GTFS": {
+      "file": "transit-artesp.json.gz",
+      "bytes": 2528521,
+      "checksum": "906ef1c88c4cdfdc5836ceb8c47b1236067009a7e8e73971d200e63191ae9bc9",
+      "sourceUrl": "https://dadosabertos.artesp.sp.gov.br/dataset/92e8bb31-df66-4700-ad9a-42a48f04fb7f/resource/061f18c6-e294-42ca-92ce-52d3030ee12d/download/artesp_gtfs.zip",
+      "collectedAt": "2026-12-21T03:32:00.068Z",
+      "generatedAt": "2026-12-21T03:32:08.745Z",
+      "calendarStart": "2026-01-01",
+      "calendarEnd": "2026-12-31",
+      "stats": {
+        "routes": 186,
+        "routesServingPilot": 30,
+        "patterns": 380,
+        "trips": 30063,
+        "stopTimesRows": 1648902,
+        "stops": 6752,
+        "shapes": 380,
+        "services": 3,
+        "fareRoutes": 186,
+        "calendarStart": "2026-01-01",
+        "calendarEnd": "2026-12-31",
+        "transfers": 20936
+      },
+      "warnings": [
+        "Calendário sem calendar_dates.txt: feriados e exceções não são considerados.",
+        "2 pontos dentro da área de roteamento a mais de 200 m da rede de caminhada: sem acesso a pé calculado.",
+        "3120 pontos fora da área de roteamento (trechos das linhas fora da região) servem apenas como passagem.",
+        "Vigência do calendário termina em 2026-12-31; verifique se há versão mais recente na fonte."
+      ]
+    }
+  }
+}
