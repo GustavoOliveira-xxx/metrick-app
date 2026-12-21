@@ -1,7 +1,7 @@
 {
  "source": "ANP - Levantamento de Preços de Combustíveis, resumo semanal por município",
  "sourceUrl": "https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-12-13_2026-12-19.xlsx",
- "collectedAt": "2026-12-21T02:55:10.076340+00:00",
+ "collectedAt": "2026-12-21T19:53:45.234401+00:00",
  "prices": [
   {
    "municipalityCode": "3505708",

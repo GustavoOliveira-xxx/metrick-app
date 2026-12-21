@@ -2,11 +2,11 @@
   "transit": {
     "ARTESP_GTFS": {
       "file": "transit-artesp.json.gz",
-      "bytes": 2528521,
+      "bytes": 2528531,
       "checksum": "906ef1c88c4cdfdc5836ceb8c47b1236067009a7e8e73971d200e63191ae9bc9",
       "sourceUrl": "https://dadosabertos.artesp.sp.gov.br/dataset/92e8bb31-df66-4700-ad9a-42a48f04fb7f/resource/061f18c6-e294-42ca-92ce-52d3030ee12d/download/artesp_gtfs.zip",
-      "collectedAt": "2026-12-21T03:32:00.068Z",
-      "generatedAt": "2026-12-21T03:32:08.745Z",
+      "collectedAt": "2026-12-03T12:05:17.546Z",
+      "generatedAt": "2026-12-21T19:50:50.355Z",
       "calendarStart": "2026-01-01",
       "calendarEnd": "2026-12-31",
       "stats": {

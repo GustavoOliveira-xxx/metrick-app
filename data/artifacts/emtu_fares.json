@@ -1,9 +1,9 @@
 {
  "source": "EMTU/ARTESP - consulta pública de linhas (www.emtu.sp.gov.br/sistemas/linha)",
- "collectedAt": "2026-12-21T02:52:02.192852+00:00",
+ "collectedAt": "2026-12-21T19:50:52.141875+00:00",
  "lines": {
   "032": {
-   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54043",
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54292",
    "line": "032",
    "name": "ITAPECERICA DA SERRA (PARQUE PARAISO) / SAO PAULO (METRO VILA SONIA)",
    "operator": "INTERVIAS",
@@ -64,7 +64,7 @@
     }
    ],
    "scheduledTripMinutes": null,
-   "emtuId": "54043"
+   "emtuId": "54292"
   },
   "032DV1": {
    "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54044",
@@ -300,7 +300,7 @@
    "emtuId": "52475"
   },
   "124": {
-   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52391",
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54293",
    "line": "124",
    "name": "EMBU DAS ARTES (JARDIM SANTO EDUARDO) / SAO PAULO (METRO VILA SONIA) VIA SAO PAULO (ESTRADA DO CAMPO LIMPO)",
    "operator": "INTERVIAS",
@@ -316,7 +316,7 @@
     }
    ],
    "scheduledTripMinutes": null,
-   "emtuId": "52391"
+   "emtuId": "54293"
   },
   "125": {
    "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52480",
@@ -685,7 +685,7 @@
    "emtuId": "52397"
   },
   "511": {
-   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52400",
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54299",
    "line": "511",
    "name": "EMBU DAS ARTES (JARDIM PINHEIRINHO) / SAO PAULO (METRO VILA SONIA)",
    "operator": "INTERVIAS",
@@ -701,7 +701,7 @@
     }
    ],
    "scheduledTripMinutes": null,
-   "emtuId": "52400"
+   "emtuId": "54299"
   },
   "587": {
    "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52490",
@@ -1089,7 +1089,7 @@
    "emtuId": "48872"
   },
   "551": {
-   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52399",
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54301",
    "line": "551",
    "name": "EMBU DAS ARTES (JARDIM MIMAS) / SAO PAULO (METRO CAPAO REDONDO) VIA SAO PAULO (AVENIDA CARLOS LACERDA)",
    "operator": "INTERVIAS",
@@ -1132,7 +1132,7 @@
     }
    ],
    "scheduledTripMinutes": null,
-   "emtuId": "52399"
+   "emtuId": "54301"
   },
   "811": {
    "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54042",
