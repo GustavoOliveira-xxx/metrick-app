@@ -7,7 +7,7 @@ import type { FareQuote } from './fares.js';
 import { toCents } from '../core/money.js';
 
 /** Fórmulas de custo por modalidade (seção 4.2 da especificação). Nenhum valor desconhecido vira zero. */
-export interface RoadTrip { distanceMeters: number; durationSeconds: number; hasToll: boolean | null; originMunicipality: string | null;
+export interface RoadTrip { distanceMeters: number; durationSeconds: number; hasToll: boolean | null; originMunicipality: string | null; destinationMunicipality?: string | null;
   fallbackMunicipality: string | null; departure: string; regionId: number | null }
 export interface CostResult { cost: ReturnType<Breakdown['build']>; emissionsKgCo2: number | null; emissionsNote: string | null }
 
@@ -74,14 +74,16 @@ export async function vehicleCost(mode: 'CAR' | 'MOTO' | 'EV', t: RoadTrip, q: J
     let fuel = (moto ? vp.motoFuel : vp.carFuel) ?? 'GASOLINA_COMUM';
     if (!FUEL_PRODUCTS[fuel]) fuel = 'GASOLINA_COMUM';
     let kmpl = (moto ? vp.motoKmPerLiter : vp.carKmPerLiter) ?? null;
+    let referenceUsed = false;
     let consumptionSource = 'Consumo informado por você';
     if (kmpl == null) {
       const ref = await published(moto ? 'MOTO_FUEL' : 'CAR_FUEL', t.regionId, date(t.departure));
       const r = num(ref, 'referenceKmPerLiter_' + fuel) ?? num(ref, 'referenceKmPerLiter');
       if (ref && r != null) {
         kmpl = r;
+        referenceUsed = true;
         consumptionSource = `Consumo de referência publicado (${label(ref)}: ${ref.source})`;
-        b.method(label(ref)).assume('Consumo de referência usado porque você não informou o consumo do seu veículo.');
+        b.method(label(ref)).assume(`${consumptionSource}. Referência de ${dec(r, 1)} km/L. Você pode informar o consumo do seu veículo.`);
       }
     }
     let price = vp.fuelPricePerLiter ?? null;
@@ -104,7 +106,7 @@ export async function vehicleCost(mode: 'CAR' | 'MOTO' | 'EV', t: RoadTrip, q: J
     if (price == null) b.missing('Preço do combustível');
     if (kmpl != null && kmpl > 0 && price != null) {
       const liters = km / kmpl;
-      b.add({ component: 'FUEL', leg: null, cents: Math.round(liters * price * 100), status: 'CALCULATED', source: priceSource, validAt,
+      b.add({ component: 'FUEL', leg: null, cents: Math.round(liters * price * 100), status: referenceUsed ? 'ESTIMATED' : 'CALCULATED', source: priceSource, validAt,
         label: `Combustível (${dec(liters)} ${unit})`, params: { distanceKm: Math.round(km * 100) / 100, kmPerUnit: kmpl, pricePerUnit: price, fuel, consumptionSource } });
       const f = num(ef, fuel);
       if (f != null) emissions = liters * f;
@@ -181,6 +183,22 @@ export async function rideHailCost(category: string, t: RoadTrip, q: JourneyQuer
     b.method('RIDE_HAIL_SIM').add({ component: 'RIDE_HAIL_SIM', leg: null, cents: Math.round(v * 100), status: 'ESTIMATED', source: 'Simulação com parâmetros informados por você',
       label: 'Simulação (sem confiança empírica)', params: { base: inp.simBase ?? 0, perKm: inp.simPerKm, perMin: inp.simPerMin ?? 0, minimum: inp.simMinimum ?? null } });
     return res(b);
+  }
+  if (t.originMunicipality === '3552809' && t.destinationMunicipality === '3550308' && t.hasToll === false) {
+    const ref = await published('RIDE_HAIL_CORRIDOR', t.regionId, date(t.departure));
+    const meanPrice = num(ref, category);
+    const meanKm = num(ref, 'meanKm');
+    const km = t.distanceMeters / 1000;
+    // A referência descreve um único corredor. Limitar a extrapolação a 25% da distância média.
+    if (ref && meanPrice && meanKm && Math.abs(km / meanKm - 1) <= 0.25) {
+      const amount = Math.round(meanPrice * km / meanKm);
+      b.method(label(ref)).add({ component: 'RIDE_HAIL_REFERENCE', leg: null, cents: amount * 100,
+        status: 'ESTIMATED', source: ref.source, validAt: ref.validFrom,
+        label: 'Simulação pela média histórica de Taboão → São Paulo',
+        params: { category, meanPrice, meanKm, distanceKm: km } });
+      b.assume(`Referência de R$ ${dec(meanPrice)} na categoria e ${meanKm} km de distância média do corredor considerando todas as categorias. Simulação proporcional à distância, arredondada em reais. Demanda e horário podem alterar o preço.`);
+      return res(b);
+    }
   }
   return res(b.method('RIDE_HAIL_MODEL').unavailable(
     'Sem dados suficientes para estimar: informe uma cotação do aplicativo ou parâmetros de simulação. A estimativa independente depende de observações voluntárias.'));

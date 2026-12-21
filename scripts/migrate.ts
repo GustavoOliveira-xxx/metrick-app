@@ -84,6 +84,16 @@ async function main() {
   const pilot = await one(`SELECT id FROM region WHERE is_pilot ORDER BY id LIMIT 1`);
   const pilotId: number | null = pilot?.id ?? null;
 
+  if (pilotId != null) {
+    const refs = JSON.parse(readFileSync(join(ROOT, 'data/seed/cost-references.json'), 'utf8'));
+    for (const ref of refs) {
+      await q(`INSERT INTO cost_parameter_version(method_code,region_id,version,params,evidence_type,source,valid_from,valid_to,status,published_at)
+        SELECT $1,$2,1,$3::jsonb,'REFERENCE',$4,DATE '2026-12-21',$5::date,'PUBLISHED',now()
+        WHERE NOT EXISTS (SELECT 1 FROM cost_parameter_version WHERE method_code=$1 AND (region_id=$2 OR region_id IS NULL))
+        ON CONFLICT DO NOTHING`, [ref.method,pilotId,JSON.stringify(ref.params),ref.source,ref.until ?? null]);
+    }
+  }
+
   // camadas (OpenStreetMap)
   const osmDate = (() => { try { return readJson('routing_extent.json').osmDate ?? null; } catch { return null; } })();
   for (const f of readdirSync(ART).filter((x) => /^layer_[a-z0-9_-]+\.geojson$/.test(x))) {

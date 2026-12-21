@@ -1,0 +1,28 @@
+[
+  {
+    "method": "CAR_FUEL",
+    "params": {
+      "referenceKmPerLiter_GASOLINA_COMUM": 13.5,
+      "referenceKmPerLiter_ETANOL": 9.3
+    },
+    "source": "Volkswagen Polo Track 1.0 MPI manual, consumo urbano. PBEV 2026, valores reproduzidos em https://suvcar.com.br/10-carros-mais-economicos-do-brasil/3/"
+  },
+  {
+    "method": "MOTO_FUEL",
+    "params": {
+      "referenceKmPerLiter_GASOLINA_COMUM": 41,
+      "referenceKmPerLiter_ETANOL": 24.7
+    },
+    "source": "Honda CG 160 Titan, ensaio urbano em São Paulo, Webmotors/Infomoto (2018). https://www.webmotors.com.br/wm1/motos/compensa-rodar-moto-etanol-flex"
+  },
+  {
+    "method": "RIDE_HAIL_CORRIDOR",
+    "params": {
+      "CAR_STANDARD": 29,
+      "MOTO": 11,
+      "meanKm": 8
+    },
+    "until": "2027-01-19",
+    "source": "Uber, médias históricas do mês anterior para Taboão da Serra → São Paulo, consultadas em 21/12/2026. https://www.uber.com/global/pt-br/r/routes/taboao-da-serra-sp-br-to-sao-paulo-sp-br/"
+  }
+]

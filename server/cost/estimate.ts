@@ -22,10 +22,13 @@ export async function estimateCost(b: any) {
   const region = point ? await extentContaining(point.lat, point.lon) : null;
   if (point && !region) throw ApiError.outOfCoverage('O ponto informado está fora da área atendida pelo MetriCK.');
   const mun = point ? await municipalityAt(point.lat, point.lon) : null;
-  const pseudo: JourneyQuery = parseQuery({ origin: point ?? { lat: 0, lon: 0 }, destination: point ?? { lat: 0, lon: 0 }, vehiclePreferences: b.vehiclePreferences,
+  const pseudo: JourneyQuery = parseQuery({ origin: point ?? { lat: 0, lon: 0 }, destination: b.destination ?? point ?? { lat: 0, lon: 0 }, vehiclePreferences: b.vehiclePreferences,
     rideHail: b.rideHail, parkingCost: b.parkingCost, tollCost: b.tollCost, includeEconomicCost: b.includeEconomicCost, passengers: b.passengers });
   const t: RoadTrip = { distanceMeters: Math.round(dist), durationSeconds: Math.round(dur), hasToll: typeof b.hasToll === 'boolean' ? b.hasToll : null,
     originMunicipality: mun?.code ?? b.municipalityCode ?? null, fallbackMunicipality: region?.municipalityCode ?? null, departure: at, regionId: region?.id ?? null };
+  if (b.destination && (mode === 'RIDE_HAIL' || mode === 'MOTO_APP')) {
+    t.destinationMunicipality = (await municipalityAt(pseudo.destination.lat, pseudo.destination.lon))?.code ?? null;
+  }
   const r = mode === 'WALK' ? walkCost() : mode === 'BIKE' ? bikeOwnCost(pseudo, t.distanceMeters) : mode === 'BIKE_SHARE' ? await bikeShareCost(t)
     : mode === 'TAXI' ? await taxiCost(t) : mode === 'RIDE_HAIL' ? await rideHailCost('CAR_STANDARD', t, pseudo)
     : mode === 'MOTO_APP' ? await rideHailCost('MOTO', t, { ...pseudo, rideHail: undefined }) : await vehicleCost(mode as 'CAR' | 'MOTO' | 'EV', t, pseudo);

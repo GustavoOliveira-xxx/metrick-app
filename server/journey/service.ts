@@ -235,6 +235,9 @@ async function road(ctx: Ctx, c: Collector) {
     throw e;
   }
   const t = trip(ctx, r);
+  if (roadModes.some((mode) => mode === 'RIDE_HAIL' || mode === 'MOTO_APP')) {
+    t.destinationMunicipality = (await municipalityAt(d.lat, d.lon))?.code ?? null;
+  }
   const p = ctx.passengers;
   for (const m of roadModes) {
     const moto = m === 'MOTO' || m === 'MOTO_APP';
