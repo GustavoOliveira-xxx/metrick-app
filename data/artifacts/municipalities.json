@@ -1,0 +1,50 @@
+{
+ "source": "IBGE Censo 2022 - Agregados por setores (básico, v0001) e malhas municipais",
+ "municipalities": [
+  {
+   "code": "3505708",
+   "name": "Barueri",
+   "population2022": 316473
+  },
+  {
+   "code": "3510609",
+   "name": "Carapicuíba",
+   "population2022": 386984
+  },
+  {
+   "code": "3513009",
+   "name": "Cotia",
+   "population2022": 274413
+  },
+  {
+   "code": "3515004",
+   "name": "Embu das Artes",
+   "population2022": 250691
+  },
+  {
+   "code": "3522208",
+   "name": "Itapecerica da Serra",
+   "population2022": 158522
+  },
+  {
+   "code": "3525003",
+   "name": "Jandira",
+   "population2022": 118045
+  },
+  {
+   "code": "3534401",
+   "name": "Osasco",
+   "population2022": 728615
+  },
+  {
+   "code": "3550308",
+   "name": "São Paulo",
+   "population2022": 11451999
+  },
+  {
+   "code": "3552809",
+   "name": "Taboão da Serra",
+   "population2022": 273542
+  }
+ ]
+}

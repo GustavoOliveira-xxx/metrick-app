@@ -1,0 +1,1340 @@
+{
+ "source": "EMTU/ARTESP - consulta pública de linhas (www.emtu.sp.gov.br/sistemas/linha)",
+ "collectedAt": "2026-12-21T02:52:02.192852+00:00",
+ "lines": {
+  "032": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54043",
+   "line": "032",
+   "name": "ITAPECERICA DA SERRA (PARQUE PARAISO) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 7.15,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.57
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030",
+      "label": "LINHA METROPOLITANA 030"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030BI1",
+      "label": "LINHA METROPOLITANA 030BI1"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "340",
+      "label": "LINHA METROPOLITANA 340"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "551",
+      "label": "LINHA METROPOLITANA 551"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "811",
+      "label": "LINHA METROPOLITANA 811"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "54043"
+  },
+  "032DV1": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54044",
+   "line": "032DV1",
+   "name": "ITAPECERICA DA SERRA (PARQUE PARAISO) / SAO PAULO (METRO VILA SONIA) VIA EMBU DAS ARTES (CENTRO) - NOTURNO",
+   "operator": "INTERVIAS",
+   "authorizedFare": 7.15,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.57
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030",
+      "label": "LINHA METROPOLITANA 030"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030BI1",
+      "label": "LINHA METROPOLITANA 030BI1"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "340",
+      "label": "LINHA METROPOLITANA 340"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "551",
+      "label": "LINHA METROPOLITANA 551"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "811",
+      "label": "LINHA METROPOLITANA 811"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "54044"
+  },
+  "033": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52388",
+   "line": "033",
+   "name": "EMBU DAS ARTES (ENGENHO VELHO) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.95,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.85,
+     "integratedFareValeTransporte": 11.37
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "239",
+      "label": "LINHA METROPOLITANA 239"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52388"
+  },
+  "056": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52390",
+   "line": "056",
+   "name": "EMBU DAS ARTES (CENTRO) / SAO PAULO (METRO CAMPO LIMPO) VIA SAO PAULO (ESTRADA DO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 7.2,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 11.1,
+     "integratedFareValeTransporte": 11.62
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 DO METRÔ"
+     },
+     "integratedFare": 7.2,
+     "integratedFareValeTransporte": 7.72
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52390"
+  },
+  "068": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=51401",
+   "line": "068",
+   "name": "TABOAO DA SERRA (PARQUE LAGUNA) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "490",
+      "label": "LINHA METROPOLITANA 490"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "587",
+      "label": "LINHA METROPOLITANA 587"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    }
+   ],
+   "scheduledTripMinutes": 50,
+   "emtuId": "51401"
+  },
+  "078": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52473",
+   "line": "078",
+   "name": "EMBU DAS ARTES (PARQUE PIRAJUSSARA) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": 55,
+   "emtuId": "52473"
+  },
+  "079": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52474",
+   "line": "079",
+   "name": "TABOAO DA SERRA (JARDIM SAO JUDAS TADEU) / SAO PAULO (METRO VILA SONIA) VIA TABOAO DA SERRA (JARDIM SALETE)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": 45,
+   "emtuId": "52474"
+  },
+  "089": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=46879",
+   "line": "089",
+   "name": "EMBU DAS ARTES (VILA ISIS CRISTINA) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "46879"
+  },
+  "090": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52475",
+   "line": "090",
+   "name": "EMBU DAS ARTES (TERMINAL CASA BRANCA) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": 50,
+   "emtuId": "52475"
+  },
+  "124": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52391",
+   "line": "124",
+   "name": "EMBU DAS ARTES (JARDIM SANTO EDUARDO) / SAO PAULO (METRO VILA SONIA) VIA SAO PAULO (ESTRADA DO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52391"
+  },
+  "125": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52480",
+   "line": "125",
+   "name": "EMBU DAS ARTES (JARDIM SAO MARCOS) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52480"
+  },
+  "125BI1": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52481",
+   "line": "125BI1",
+   "name": "EMBU DAS ARTES (TERMINAL ROTARY) / SAO PAULO (METRO VILA SONIA) VIA EMBU DAS ARTES (JARDIM PEREQUE)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": 55,
+   "emtuId": "52481"
+  },
+  "128": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=37656",
+   "line": "128",
+   "name": "EMBU DAS ARTES (JARDIM DO COLEGIO) / SAO PAULO (METRO VILA SONIA) VIA EMBU DAS ARTES (JARDIM SANTA EMILIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "37656"
+  },
+  "178": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54040",
+   "line": "178",
+   "name": "EMBU DAS ARTES (JARDIM VAZAME) / SAO PAULO (METRO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 DO METRÔ"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.92
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "241",
+      "label": "LINHA METROPOLITANA 241"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.4
+    }
+   ],
+   "scheduledTripMinutes": 60,
+   "emtuId": "54040"
+  },
+  "178BI1": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54041",
+   "line": "178BI1",
+   "name": "EMBU DAS ARTES (TERMINAL ROTARY) / SAO PAULO (METRO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 DO METRÔ"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.92
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "241",
+      "label": "LINHA METROPOLITANA 241"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.4
+    }
+   ],
+   "scheduledTripMinutes": 60,
+   "emtuId": "54041"
+  },
+  "190": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52484",
+   "line": "190",
+   "name": "TABOAO DA SERRA (JARDIM SAO JUDAS TADEU) / SAO PAULO (METRO BUTANTA) VIA EMBU DAS ARTES (JARDIM PIRAJUSSARA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.95,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.85,
+     "integratedFareValeTransporte": 11.37
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52484"
+  },
+  "191": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52485",
+   "line": "191",
+   "name": "TABOAO DA SERRA (JARDIM SAINT MORITZ) / SAO PAULO (METRO VILA SONIA) VIA CONDOMINIO JOAO CANDIDO",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": 55,
+   "emtuId": "52485"
+  },
+  "213": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52476",
+   "line": "213",
+   "name": "TABOAO DA SERRA (JARDIM SAO JUDAS TADEU) / OSASCO (TERMINAL LARGO DE OSASCO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 8.25,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 12.15,
+     "integratedFareValeTransporte": 12.67
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "834",
+      "label": "LINHA METROPOLITANA 834"
+     },
+     "integratedFare": 8.25,
+     "integratedFareValeTransporte": 8.25
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52476"
+  },
+  "241": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54248",
+   "line": "241",
+   "name": "TABOAO DA SERRA (PARQUE JACARANDA) / SAO PAULO (METRO VILA SONIA) VIA TABOAO DA SERRA (PARQUE MARABA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "178",
+      "label": "LINHA METROPOLITANA 178"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.4
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "178BI1",
+      "label": "LINHA METROPOLITANA 178BI1"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.4
+    }
+   ],
+   "scheduledTripMinutes": 55,
+   "emtuId": "54248"
+  },
+  "245": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52486",
+   "line": "245",
+   "name": "TABOAO DA SERRA (JARDIM SAO JUDAS TADEU) / SAO PAULO (METRO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 DO METRÔ"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.92
+    }
+   ],
+   "scheduledTripMinutes": 55,
+   "emtuId": "52486"
+  },
+  "300": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52487",
+   "line": "300",
+   "name": "TABOAO DA SERRA (JARDIM SAO JUDAS TADEU) / SAO PAULO (METRO VILA SONIA) VIA TABOAO DA SERRA (VILA INDIANA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": 45,
+   "emtuId": "52487"
+  },
+  "347": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52488",
+   "line": "347",
+   "name": "EMBU DAS ARTES (PARQUE INDUSTRIAL) / TABOAO DA SERRA (CENTRO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 5.85,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 9.75,
+     "integratedFareValeTransporte": 10.27
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52488"
+  },
+  "459": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52477",
+   "line": "459",
+   "name": "EMBU DAS ARTES (TERMINAL CASA BRANCA) / SAO PAULO (ITAIM BIBI)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 7.65,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 11.55,
+     "integratedFareValeTransporte": 12.07
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52477"
+  },
+  "490": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52489",
+   "line": "490",
+   "name": "TABOAO DA SERRA (JARDIM MONTE ALEGRE) / OSASCO (CENTRO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "068",
+      "label": "LINHA METROPOLITANA 068"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    }
+   ],
+   "scheduledTripMinutes": 50,
+   "emtuId": "52489"
+  },
+  "510": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52397",
+   "line": "510",
+   "name": "EMBU DAS ARTES (JARDIM VAZAME) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52397"
+  },
+  "511": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52400",
+   "line": "511",
+   "name": "EMBU DAS ARTES (JARDIM PINHEIRINHO) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 7.15,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.57
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52400"
+  },
+  "587": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52490",
+   "line": "587",
+   "name": "TABOAO DA SERRA (JARDIM MONTE ALEGRE) / SAO PAULO (METRO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 LILAS DO METRO"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.92
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "068",
+      "label": "LINHA METROPOLITANA 068"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    }
+   ],
+   "scheduledTripMinutes": 55,
+   "emtuId": "52490"
+  },
+  "834": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52491",
+   "line": "834",
+   "name": "TABOAO DA SERRA (JARDIM SAINT MORITZ) / SAO PAULO (METRO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 LILAS DO METRO"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.92
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "213",
+      "label": "LINHA METROPOLITANA 213"
+     },
+     "integratedFare": 8.25,
+     "integratedFareValeTransporte": 8.25
+    }
+   ],
+   "scheduledTripMinutes": 60,
+   "emtuId": "52491"
+  },
+  "841": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52478",
+   "line": "841",
+   "name": "EMBU DAS ARTES (JARDIM VALO VERDE) / SAO PAULO (METRO VILA SONIA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52478"
+  },
+  "845": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52479",
+   "line": "845",
+   "name": "TABOAO DA SERRA (CONDOMINIO JOAO CANDIDO) / SAO PAULO (METRO CAMPO LIMPO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 10.3,
+     "integratedFareValeTransporte": 10.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 LILAS DO METRO"
+     },
+     "integratedFare": 6.4,
+     "integratedFareValeTransporte": 6.92
+    }
+   ],
+   "scheduledTripMinutes": 45,
+   "emtuId": "52479"
+  },
+  "030": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52384",
+   "line": "030",
+   "name": "JUQUITIBA (BARNABES) / ITAPECERICA DA SERRA (VALO VELHO) VIA SAO LOURENCO DA SERRA (CENTRO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.0,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 9.9,
+     "integratedFareValeTransporte": 10.42
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "001",
+      "label": "LINHA METROPOLITANA 001"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "002",
+      "label": "LINHA METROPOLITANA 002"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032",
+      "label": "LINHA METROPOLITANA 032"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032DV1",
+      "label": "LINHA METROPOLITANA 032DV1"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "239",
+      "label": "LINHA METROPOLITANA 239"
+     },
+     "integratedFare": 10.1,
+     "integratedFareValeTransporte": 10.1
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "339",
+      "label": "LINHA METROPOLITANA 339"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "340",
+      "label": "LINHA METROPOLITANA 340"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "451",
+      "label": "LINHA METROPOLITANA 451"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52384"
+  },
+  "030BI1": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52385",
+   "line": "030BI1",
+   "name": "JUQUITIBA (BAIRRO DOS JUSTINOS) / ITAPECERICA DA SERRA (VALO VELHO) VIA SAO LOURENCO DA SERRA (CENTRO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 6.0,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 9.9,
+     "integratedFareValeTransporte": 10.42
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "001",
+      "label": "LINHA METROPOLITANA 001"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "002",
+      "label": "LINHA METROPOLITANA 002"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032",
+      "label": "LINHA METROPOLITANA 032"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032DV1",
+      "label": "LINHA METROPOLITANA 032DV1"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "239",
+      "label": "LINHA METROPOLITANA 239"
+     },
+     "integratedFare": 10.1,
+     "integratedFareValeTransporte": 10.1
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "339",
+      "label": "LINHA METROPOLITANA 339"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "340",
+      "label": "LINHA METROPOLITANA 340"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "451",
+      "label": "LINHA METROPOLITANA 451"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52385"
+  },
+  "340": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=48872",
+   "line": "340",
+   "name": "ITAPECERICA DA SERRA (JARDIM SAO MARCOS) / SAO PAULO (METRO CAPAO REDONDO) VIA ITAPECERICA DA SERRA (JARDIM SAMPAIO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 5.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 9.3,
+     "integratedFareValeTransporte": 9.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 DO METRÔ"
+     },
+     "integratedFare": 5.4,
+     "integratedFareValeTransporte": 5.92
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030",
+      "label": "LINHA METROPOLITANA 030"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030BI1",
+      "label": "LINHA METROPOLITANA 030BI1"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "031",
+      "label": "LINHA METROPOLITANA 031"
+     },
+     "integratedFare": 9.5,
+     "integratedFareValeTransporte": 9.5
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032",
+      "label": "LINHA METROPOLITANA 032"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032DV1",
+      "label": "LINHA METROPOLITANA 032DV1"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "811",
+      "label": "LINHA METROPOLITANA 811"
+     },
+     "integratedFare": 9.5,
+     "integratedFareValeTransporte": 9.5
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "48872"
+  },
+  "551": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52399",
+   "line": "551",
+   "name": "EMBU DAS ARTES (JARDIM MIMAS) / SAO PAULO (METRO CAPAO REDONDO) VIA SAO PAULO (AVENIDA CARLOS LACERDA)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 5.4,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 9.3,
+     "integratedFareValeTransporte": 9.82
+    },
+    {
+     "target": {
+      "type": "RAIL_LINE",
+      "railLine": "5",
+      "label": "LINHA 5 LILAS DO METRÔ"
+     },
+     "integratedFare": 5.4,
+     "integratedFareValeTransporte": 5.92
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032",
+      "label": "LINHA METROPOLITANA 032"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032DV1",
+      "label": "LINHA METROPOLITANA 032DV1"
+     },
+     "integratedFare": 7.15,
+     "integratedFareValeTransporte": 7.15
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52399"
+  },
+  "811": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=54042",
+   "line": "811",
+   "name": "EMBU-GUACU (CHACARA FLORIDA) / ITAPECERICA DA SERRA (VALO VELHO) VIA EMBU-GUACU (FILIPINHO E JD. VALFLOR)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 4.85,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 8.75,
+     "integratedFareValeTransporte": 9.27
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "001",
+      "label": "LINHA METROPOLITANA 001"
+     },
+     "integratedFare": 9.5,
+     "integratedFareValeTransporte": 9.5
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "002",
+      "label": "LINHA METROPOLITANA 002"
+     },
+     "integratedFare": 9.5,
+     "integratedFareValeTransporte": 9.5
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032",
+      "label": "LINHA METROPOLITANA 032"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "032DV1",
+      "label": "LINHA METROPOLITANA 032DV1"
+     },
+     "integratedFare": 11.05,
+     "integratedFareValeTransporte": 11.05
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "226",
+      "label": "LINHA METROPOLITANA 226"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "339",
+      "label": "LINHA METROPOLITANA 339"
+     },
+     "integratedFare": 9.5,
+     "integratedFareValeTransporte": 9.5
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "340",
+      "label": "LINHA METROPOLITANA 340"
+     },
+     "integratedFare": 9.5,
+     "integratedFareValeTransporte": 9.5
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "451",
+      "label": "LINHA METROPOLITANA 451"
+     },
+     "integratedFare": 9.5,
+     "integratedFareValeTransporte": 9.5
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "806",
+      "label": "LINHA METROPOLITANA 806"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    },
+    {
+     "target": {
+      "type": "ROUTE_SET",
+      "routes": [
+       "582",
+       "226"
+      ],
+      "label": "LINHAS METROPOLITANAS 582 , 226"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    },
+    {
+     "target": {
+      "type": "ROUTE_SET",
+      "routes": [
+       "582",
+       "806",
+       "226"
+      ],
+      "label": "LINHAS METROPOLITANAS 582 , 806 , 226"
+     },
+     "integratedFare": 9.8,
+     "integratedFareValeTransporte": 9.8
+    },
+    {
+     "target": {
+      "type": "ROUTE_SET",
+      "routes": [
+       "806",
+       "226"
+      ],
+      "label": "LINHAS METROPOLITANAS 806 , 226"
+     },
+     "integratedFare": 9.8,
+     "integratedFareValeTransporte": 9.8
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "54042"
+  },
+  "239": {
+   "sourceUrl": "https://www.emtu.sp.gov.br/sistemas/linha/resultado1.htm?numlinha=52393",
+   "line": "239",
+   "name": "ITAPECERICA DA SERRA (JARDIM SAO MARCOS) / COTIA (TERMINAL METROPOLITANO COTIA) VIA EMBU DAS ARTES (CENTRO)",
+   "operator": "INTERVIAS",
+   "authorizedFare": 5.2,
+   "integrations": [
+    {
+     "target": {
+      "type": "RAIL_NETWORK",
+      "label": "INTEGRAÇÃO COM TRILHOS (METRÔ/CPTM)"
+     },
+     "integratedFare": 9.1,
+     "integratedFareValeTransporte": 9.62
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030",
+      "label": "LINHA METROPOLITANA 030"
+     },
+     "integratedFare": 10.1,
+     "integratedFareValeTransporte": 10.1
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "030BI1",
+      "label": "LINHA METROPOLITANA 030BI1"
+     },
+     "integratedFare": 10.1,
+     "integratedFareValeTransporte": 10.1
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "033",
+      "label": "LINHA METROPOLITANA 033"
+     },
+     "integratedFare": 6.95,
+     "integratedFareValeTransporte": 6.95
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "034",
+      "label": "LINHA METROPOLITANA 034"
+     },
+     "integratedFare": 8.25,
+     "integratedFareValeTransporte": 8.25
+    },
+    {
+     "target": {
+      "type": "ROUTE",
+      "route": "808",
+      "label": "LINHA METROPOLITANA 808"
+     },
+     "integratedFare": 10.1,
+     "integratedFareValeTransporte": 10.1
+    }
+   ],
+   "scheduledTripMinutes": null,
+   "emtuId": "52393"
+  }
+ },
+ "notFound": []
+}
