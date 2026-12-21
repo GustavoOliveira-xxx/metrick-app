@@ -36,8 +36,8 @@ Em **Settings > Environment Variables** (veja `.env.example`):
 | `ORS_API_KEY` | recomendada | rotas de carro, moto, bicicleta e busca de endereços |
 | `GITHUB_DATA_WORKFLOW_TOKEN`, `GITHUB_REPOSITORY_SLUG` | opcional | botão “Atualizar dados” no painel |
 
-Chave do openrouteservice (gratuita): crie conta em <https://openrouteservice.org/dev/#/signup>, gere um token
-no plano **Standard** (gratuito) e cole em `ORS_API_KEY`. A chave fica apenas no servidor.
+Chave do openrouteservice (gratuita): crie conta em <https://account.heigit.org/>, gere um token
+no plano **Standard** (gratuito) e cole em `ORS_API_KEY`. A chave fica apenas no servidor. Os serviços usam `https://api.heigit.org` (rotas em `/openrouteservice/v2` e geocodificação em `/pelias/v1`).
 
 ## 4. Publicar
 

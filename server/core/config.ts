@@ -9,7 +9,7 @@ export const config = {
   databaseUrl: env('DATABASE_URL') || env('POSTGRES_URL'),
   ors: {
     apiKey: env('ORS_API_KEY'),
-    baseUrl: env('ORS_BASE_URL', 'https://api.openrouteservice.org'),
+    baseUrl: env('ORS_BASE_URL', 'https://api.heigit.org'),
     directionsPerDay: num('ORS_DIRECTIONS_PER_DAY', 2000),
     directionsPerMinute: num('ORS_DIRECTIONS_PER_MINUTE', 40),
     matrixPerDay: num('ORS_MATRIX_PER_DAY', 500),

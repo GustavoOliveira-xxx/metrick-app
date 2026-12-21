@@ -74,7 +74,7 @@ async function call(path: string, body?: unknown): Promise<any> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), C.timeoutMs);
   try {
-    const r = await fetch(C.baseUrl + path, {
+    const r = await fetch(C.baseUrl.replace(/\/$/, '') + path, {
       method: body ? 'POST' : 'GET', signal: ctl.signal,
       headers: { Authorization: C.apiKey, 'User-Agent': 'MetriCK/1.0', Accept: 'application/json, application/geo+json', ...(body ? { 'Content-Type': 'application/json' } : {}) },
       body: body ? JSON.stringify(body) : undefined,
@@ -106,7 +106,7 @@ export async function directions(profile: Profile, fLat: number, fLon: number, t
   acquire('directions');
   const body: any = { coordinates: [[fLon, fLat], [tLon, tLat]], instructions: false, units: 'm' };
   if (profile === 'driving-car') body.extra_info = ['tollways'];
-  const res = await call(`/v2/directions/${profile}/geojson`, body);
+  const res = await call(`/openrouteservice/v2/directions/${profile}/geojson`, body);
   const f = res?.features?.[0];
   if (!f) throw new OrsUnavailable('NO_ROUTE', 'Nenhuma rota encontrada para este perfil.');
   const tw = f.properties?.extras?.tollways;
@@ -124,7 +124,7 @@ export async function matrixFrom(profile: Profile, lat: number, lon: number, tar
   const hit = matrixCache.get(ck);
   if (hit) return hit;
   acquire('matrix');
-  const res = await call(`/v2/matrix/${profile}`, { locations: [[lon, lat], ...targets.map((t) => [t[1], t[0]])], sources: [0],
+  const res = await call(`/openrouteservice/v2/matrix/${profile}`, { locations: [[lon, lat], ...targets.map((t) => [t[1], t[0]])], sources: [0],
     destinations: targets.map((_, i) => i + 1), metrics: ['duration', 'distance'] });
   const out = [targets.map((_, i) => (res.durations?.[0]?.[i] == null ? -1 : Math.round(res.durations[0][i]))),
     targets.map((_, i) => (res.distances?.[0]?.[i] == null ? -1 : Math.round(res.distances[0][i])))];
@@ -147,9 +147,9 @@ export function autocomplete(text: string, bbox?: number[], focus?: number[]) {
   const p = new URLSearchParams({ text, size: '8', 'boundary.country': 'BR', layers: 'address,street,venue,neighbourhood,locality' });
   if (bbox) { p.set('boundary.rect.min_lon', String(bbox[0])); p.set('boundary.rect.min_lat', String(bbox[1])); p.set('boundary.rect.max_lon', String(bbox[2])); p.set('boundary.rect.max_lat', String(bbox[3])); }
   if (focus) { p.set('focus.point.lon', String(focus[0])); p.set('focus.point.lat', String(focus[1])); }
-  return geocode('/geocode/autocomplete?' + p.toString());
+  return geocode('/pelias/v1/autocomplete?' + p.toString());
 }
 
 export function reverse(lat: number, lon: number) {
-  return geocode(`/geocode/reverse?point.lat=${lat}&point.lon=${lon}&size=1&layers=address,street,venue`);
+  return geocode(`/pelias/v1/reverse?point.lat=${lat}&point.lon=${lon}&size=1&layers=address,street,venue`);
 }
