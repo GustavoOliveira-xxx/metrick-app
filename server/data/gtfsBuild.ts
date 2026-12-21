@@ -65,6 +65,20 @@ export async function buildNetwork(inp: BuildInput): Promise<BuildResult> {
       tripMeta.set(r.trip_id, { route: r.route_id, service: r.service_id, dir: r.direction_id ?? '', headsign: r.trip_headsign ?? '', shape: r.shape_id ?? '' });
     }
 
+    const departures = new Map<string, Set<number>>();
+    if (zip.names.includes('frequencies.txt')) {
+      for await (const row of csvRows(await zip.open('frequencies.txt'))) {
+        const start = seconds(row.start_time), end = seconds(row.end_time), step = Number(row.headway_secs);
+        if (!row.trip_id || start == null || end == null || end <= start || end > 172800 || !Number.isInteger(step) || step < 1) {
+          throw new Error('Janela inválida em frequencies.txt.');
+        }
+        const times = departures.get(row.trip_id) ?? new Set<number>();
+        for (let departure = start; departure < end; departure += step) times.add(departure);
+        departures.set(row.trip_id, times);
+      }
+      warnings.push('As partidas por frequência são estimadas pelo intervalo do GTFS.');
+    }
+
     // 3. stop_times em passagem única (exige agrupamento por trip_id)
     type PKey = string;
     const patternIdx = new Map<PKey, number>();
@@ -102,7 +116,10 @@ export async function buildNetwork(inp: BuildInput): Promise<BuildResult> {
         patternIdx.set(key, idx);
         patterns.push({ route: meta.route, dir: meta.dir, headsign: meta.headsign, shape: meta.shape, stops: st, arr, dep });
       }
-      tripsOut.push({ trip: cur, pattern: idx, first: first!, service: meta.service });
+      const times = departures.get(cur);
+      if (times) {
+        for (const departure of times) tripsOut.push({ trip: cur + '@' + departure, pattern: idx, first: departure, service: meta.service });
+      } else tripsOut.push({ trip: cur, pattern: idx, first: first!, service: meta.service });
     };
     for await (const r of csvRows(await zip.open('stop_times.txt'))) {
       if (r.trip_id !== cur) { flush(); cur = r.trip_id; rows = []; }
@@ -168,6 +185,8 @@ export async function buildNetwork(inp: BuildInput): Promise<BuildResult> {
     if (zip.names.includes('fare_rules.txt'))
       for await (const r of csvRows(await zip.open('fare_rules.txt'))) {
         if (r.origin_id || r.destination_id || r.contains_id) { zonal++; continue; }
+        // A SPTrans associa também produtos de integração à linha. Aqui entra só a tarifa unitária.
+        if (inp.sourceCode === 'SPTRANS_GTFS' && r.fare_id?.includes('+')) continue;
         if (r.route_id && r.fare_id) routeFare.set(r.route_id, r.fare_id);
       }
     if (zonal) warnings.push(`${zonal} regras tarifárias zonais não suportadas foram ignoradas.`);

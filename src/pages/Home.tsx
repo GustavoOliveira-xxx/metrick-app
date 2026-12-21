@@ -68,7 +68,7 @@ export default function Home() {
           {status && (
             <section className="card small muted">
               <strong>Cobertura atual:</strong> Taboão da Serra (SP), região piloto.
-              {status.transit?.[0]?.calendarEnd && <> Programação do coletivo intermunicipal (ARTESP) válida até {date(status.transit[0].calendarEnd)}.</>}
+              {status.transit?.map((feed: {code: string; calendarEnd: string}) => <span key={feed.code}> Calendário {feed.code.replace('_GTFS', '')} até {date(feed.calendarEnd)}.</span>)}
               {status.fuelPrices?.version_label && <> Combustíveis: {status.fuelPrices.version_label}.</>}
             </section>
           )}

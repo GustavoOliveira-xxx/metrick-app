@@ -45,7 +45,7 @@ export async function searchPlaces(text: string, focusLat?: number, focusLon?: n
   const words = t.split(' ');
   const scored = (await catalog()).filter((e) => words.every((w) => e.key.includes(w)))
     .map((e) => ({ e, s: (e.key.startsWith(t) ? 0 : 1) + (e.kind === 'PLACE' ? 0 : 0.5) + (focusLat != null && focusLon != null ? haversine(focusLat, focusLon, e.lat, e.lon) / 20000 : 0) }))
-    .sort((a, b) => a.s - b.s).slice(0, 8).map(({ e }) => ({ label: e.label, detail: e.detail, lat: e.lat, lon: e.lon, source: e.kind === 'STOP' ? 'GTFS ARTESP' : 'OpenStreetMap' }));
+    .sort((a, b) => a.s - b.s).slice(0, 8).map(({ e }) => ({ label: e.label, detail: e.detail, lat: e.lat, lon: e.lon, source: e.kind === 'STOP' ? 'GTFS de transporte coletivo' : 'OpenStreetMap' }));
   const providers = ['Catálogo local (GTFS e OpenStreetMap)'];
   let remote: any[] = [];
   let note: string | null = null;

@@ -8,3 +8,5 @@ target/
 *.log
 .DS_Store
 data/raw/
+
+/data/runtime/combined-build.json.gz

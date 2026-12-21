@@ -112,7 +112,7 @@ export default function MapPage() {
         <fieldset className="card">
           <legend>Camadas</legend>
           <label className="legend-item"><input type="checkbox" checked={!!on.boundary} onChange={(e) => setOn({ ...on, boundary: e.target.checked })} /><span className="sw" style={{ borderColor: '#f04a2e', borderStyle: 'dashed', borderWidth: 2 }} /> Limite da região piloto (IBGE)</label>
-          <label className="legend-item"><input type="checkbox" checked={!!on.stops} onChange={(e) => setOn({ ...on, stops: e.target.checked })} /><span className="sw" style={{ background: '#16191d', borderRadius: 99 }} /> Pontos de ônibus metropolitanos (ARTESP, aproxime o mapa)</label>
+          <label className="legend-item"><input type="checkbox" checked={!!on.stops} onChange={(e) => setOn({ ...on, stops: e.target.checked })} /><span className="sw" style={{ background: '#16191d', borderRadius: 99 }} /> Paradas e estações (aproxime o mapa)</label>
           {!layers && !error && <Spinner />}
           {layers?.map((l) => (
             <label key={l.code} className="legend-item" title={l.description}>
@@ -127,7 +127,7 @@ export default function MapPage() {
           <summary>Fontes e atualização</summary>
           <ul>
             <li>Limites: IBGE, Malha Municipal e Setores Censitários 2022.</li>
-            <li>Pontos de ônibus: GTFS ARTESP (linhas metropolitanas). Linhas municipais e SPTrans ainda não importadas.</li>
+            <li>Paradas e estações das redes GTFS ARTESP e SPTrans no recorte atendido.</li>
             {layers?.map((l) => <li key={l.code}>{l.name}: {l.source.attribution}, {l.source.license}; versão {l.version}, atualizado em {date(l.updatedAt)}.</li>)}
           </ul>
           <p>O mapeamento colaborativo pode estar incompleto. A ausência de um item no mapa não significa que ele não existe.</p>

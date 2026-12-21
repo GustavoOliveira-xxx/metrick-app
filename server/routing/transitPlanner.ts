@@ -105,15 +105,16 @@ function build(net: TransitNetwork, g: WalkGraph, to: Tree, td: Tree, it: Itiner
       const geom = cutShape(net, s.pattern, s.boardPos, s.alightPos);
       const meters = Math.round(lengthMeters(geom));
       const rail = R.type === 1 || R.type === 2 || R.type === 12;
-      const notes = ['Horário programado (GTFS); não é posição em tempo real.'];
+      const byFrequency = R.network !== 'ARTESP' && /@[0-9]+$/.test(P.tripId[s.trip]);
+      const notes = [byFrequency ? 'Partida aproximada pelo intervalo publicado pela SPTrans.' : 'Horário programado (GTFS); não é posição em tempo real.'];
       if (s.dayShift) notes.push('Viagem iniciada no dia de serviço anterior.');
       legs.push({ sequence: seq, mode: rail ? 'RAIL' : 'BUS', from: [S.lon[s.fromStop], S.lat[s.fromStop]], to: [S.lon[s.toStop], S.lat[s.toStop]],
         fromName: S.name[s.fromStop], toName: S.name[s.toStop], distanceMeters: meters, durationSeconds: s.arrival - s.departure, departure: at(s.departure),
         arrival: at(s.arrival), waitSeconds: w, estimatedCost: null, geometry: geom, source: `GTFS ${net.label}`, status: 'OK', notes,
         route: { id: R.id, shortName: R.short, longName: R.long, network: R.network, type: R.type, color: R.color, headsign: P.headsign, tripId: P.tripId[s.trip],
-          stopsCount: s.alightPos - s.boardPos, scheduled: true },
+          stopsCount: s.alightPos - s.boardPos, scheduled: !byFrequency },
         stopIds: P.stops.slice(s.boardPos, s.alightPos + 1).map((x) => S.id[x]) });
-      rides.push({ legSequence: seq, network: R.network, routeId: R.id, routeLabel: R.short || R.id, railLine: null, boardSecondsOfDay: s.departure, gtfsFare: R.fare });
+      rides.push({ legSequence: seq, network: R.network, routeId: R.id, routeLabel: R.short || R.id, railLine: rail ? R.id.match(/L?(\d+)/)?.[1] ?? null : null, boardSecondsOfDay: s.departure, gtfsFare: R.fare });
       routeIds.push(R.id);
       seq++; dist += meters; clock = s.arrival;
     } else {

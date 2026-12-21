@@ -42,7 +42,7 @@ function AboutTab() {
       <section className="card">
         <h2>Limites atuais</h2>
         <ul className="small">
-          <li>Horários do coletivo: linhas metropolitanas ARTESP/EMTU (GTFS). Ônibus municipais, SPTrans, Metrô e CPTM ainda sem horários importados.</li>
+          <li>Horários do coletivo: linhas metropolitanas ARTESP/EMTU e linhas de ônibus e trilhos do arquivo GTFS SPTrans. As partidas por intervalo são estimadas.</li>
           <li>Sem posição de ônibus em tempo real; horários são programados.</li>
           <li>Carro por aplicativo: o MetriCK não consulta empresas de aplicativo. Os valores vêm de cotação informada por você, simulação com seus parâmetros ou estimativa independente publicada a partir de observações voluntárias.</li>
           <li>Táxi, bicicleta compartilhada e fatores de emissão dependem de parâmetros oficiais publicados pela administração.</li>

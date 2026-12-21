@@ -52,7 +52,7 @@ export default function Indicators() {
   return (
     <div className="page">
       <h1>Indicadores territoriais</h1>
-      <p className="small muted">Cálculo versão {d.run?.id} em {dateTime(d.run?.computedAt)}, a partir de IBGE (Censo 2022), GTFS ARTESP e OpenStreetMap. Valores parciais indicam que nem todas as redes de transporte estão importadas.</p>
+      <p className="small muted">Cálculo versão {d.run?.id} em {dateTime(d.run?.computedAt)}, a partir de IBGE (Censo 2022), GTFS ARTESP/SPTrans e OpenStreetMap. Valores parciais indicam que nem todas as redes de transporte estão importadas.</p>
       {cats.map((c) => (
         <section key={c} className="card" style={{ marginBottom: 12 }}>
           <h2 style={{ textTransform: 'capitalize' }}>{c.toLowerCase()}</h2>

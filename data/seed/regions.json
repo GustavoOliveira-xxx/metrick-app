@@ -8,7 +8,7 @@
       "status": "ACTIVE",
       "isPilot": true,
       "routingExtentFile": "routing_extent.json",
-      "coverageNotes": "Piloto: Taboão da Serra (SP). A área de roteamento inclui o entorno atendido pelas linhas metropolitanas que servem o município (ARTESP). Linhas municipais de Taboão da Serra e a rede SPTrans/Metrô/CPTM ainda não têm dados abertos importados.",
+      "coverageNotes": "Piloto: Taboão da Serra (SP). A área de roteamento inclui o entorno atendido pelas linhas metropolitanas que servem o município (ARTESP). Inclui ônibus e trilhos do GTFS SPTrans que passam pelo recorte. A rede municipal própria de Taboão da Serra continua sem horários importados.",
       "config": {
         "enabledModes": ["WALK", "BIKE", "CAR", "MOTO", "EV", "TRANSIT", "RIDE_HAIL", "TAXI", "WHEELCHAIR"],
         "rankingWeights": { "cost": 0.45, "time": 0.40, "walking": 0.10, "transfers": 0.05 }

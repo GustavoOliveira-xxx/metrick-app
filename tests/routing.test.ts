@@ -20,7 +20,7 @@ describe('roteamento com dados reais', () => {
     }
   });
   it('fora do calendário do GTFS, informa indisponibilidade em vez de inventar', () => {
-    const r = planTransit(-23.6262, -46.7916, -23.588, -46.7353, '2027-03-10T08:00:00', false);
+    const r = planTransit(-23.6262, -46.7916, -23.588, -46.7353, '2099-03-10T08:00:00', false);
     expect(r.plans).toHaveLength(0);
     expect(r.unavailableReason).toMatch(/calendário/);
   });

@@ -123,6 +123,11 @@ export async function quoteFares(rides: Ride[], paymentCondition: string | undef
       i -= 1;
     }
   }
+  if (cond !== 'NO_INTEGRATION' && rides.some((ride, i) => i > 0 &&
+      ['SPTRANS', 'RAIL'].includes(ride.network) && ['SPTRANS', 'RAIL'].includes(rides[i - 1].network) && !pair[i - 1])) {
+    unknown.push('Condição de integração entre embarques SPTrans/trilhos');
+    warnings.push('Os valores unitários são exibidos por embarque. O total com integração depende das condições do bilhete e da estação.');
+  }
   if (windowAssumed) assumptions.push('A fonte oficial não publica a janela de tempo da integração; o valor integrado supõe conexão dentro do prazo do bilhete.');
   if (cond === 'CARD') assumptions.push('Pagamento com cartão de transporte que permite integração (condição escolhida na consulta).');
   if (cond === 'VALE_TRANSPORTE') assumptions.push('Pagamento com vale-transporte (valores integrados específicos, quando publicados).');

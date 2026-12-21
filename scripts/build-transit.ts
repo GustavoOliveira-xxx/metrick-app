@@ -3,6 +3,7 @@
  * (data/runtime/transit-<fonte>.json.gz) e atualiza data/runtime/manifest.json.
  * Uso: npm run data:transit -- [--zip caminho.zip] [--source ARTESP_GTFS] [--network ARTESP] [--url URL]
  */
+import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,7 @@ import { buildNetwork } from '../server/data/gtfsBuild.js';
 import { WalkGraph } from '../server/routing/walkGraph.js';
 import { config } from '../server/core/config.js';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const ART = join(ROOT, 'data/artifacts'), RT = join(ROOT, 'data/runtime');
 const arg = (k: string) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : undefined; };
 const ARTESP_API = 'https://dadosabertos.artesp.sp.gov.br/api/3/action/package_show?id=gtfs';

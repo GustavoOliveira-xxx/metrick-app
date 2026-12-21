@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Empty, ErrorBox, Field, Spinner } from '../components/ui';
 import { api } from '../lib/api';
-import { brl, date } from '../lib/format';
+import { brl } from '../lib/format';
 
 interface RouteItem { id: string; shortName: string; longName: string; network: string; agency: string; gtfsFare: number | null; stopCount: number; servesPilot: boolean }
 interface List { total: number; items: RouteItem[]; dataVersion: string; calendarEnd: string }
@@ -41,8 +41,7 @@ export default function Transit() {
     <div className="page">
       <h1>Transporte coletivo</h1>
       <div className="alert info small">
-        Dados importados: linhas metropolitanas da ARTESP/EMTU (GTFS e tarifas oficiais). Ônibus municipais de Taboão da Serra, SPTrans, Metrô e CPTM ainda não têm horários importados;
-        a integração com trilhos aparece pelas tarifas oficiais de integração da EMTU. {data && <>Programação válida até {date(data.calendarEnd)}.</>}
+        Linhas metropolitanas da ARTESP e linhas de ônibus, metrô e trem do GTFS da SPTrans. Partidas por frequência são aproximadas. Selecione “Todas as importadas” para consultar as linhas do entorno.
       </div>
       <div className="grid-2" style={{ alignItems: 'start' }}>
         <section className="card">

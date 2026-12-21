@@ -29,6 +29,35 @@
         "3120 pontos fora da área de roteamento (trechos das linhas fora da região) servem apenas como passagem.",
         "Vigência do calendário termina em 2026-12-31; verifique se há versão mais recente na fonte."
       ]
+    },
+    "SPTRANS_GTFS": {
+      "file": "transit-sptrans.json.gz",
+      "bytes": 3263170,
+      "checksum": "0e9ca4dcaa28e7c2077dc9fc44c099986d965e0a36d7beaa761d9f2216271894",
+      "sourceUrl": "https://www.sptrans.com.br/desenvolvedores/",
+      "collectedAt": "2026-12-21T18:07:13.610Z",
+      "generatedAt": "2026-12-21T18:07:22.382Z",
+      "calendarStart": "2023-10-01",
+      "calendarEnd": "2027-07-01",
+      "stats": {
+        "routes": 577,
+        "routesServingPilot": 25,
+        "patterns": 1011,
+        "trips": 69601,
+        "stopTimesRows": 42802,
+        "stops": 10138,
+        "shapes": 1011,
+        "services": 3,
+        "fareRoutes": 577,
+        "calendarStart": "2023-10-01",
+        "calendarEnd": "2027-07-01",
+        "transfers": 45084
+      },
+      "warnings": [
+        "As partidas por frequência são estimadas pelo intervalo do GTFS.",
+        "Calendário sem calendar_dates.txt: feriados e exceções não são considerados.",
+        "4605 pontos fora da área de roteamento (trechos das linhas fora da região) servem apenas como passagem."
+      ]
     }
   }
 }

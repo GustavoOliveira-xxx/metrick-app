@@ -31,6 +31,14 @@ export function ensureLoaded() {
     }
     const mp = join(DATA_DIR, 'runtime/manifest.json');
     manifest = existsSync(mp) ? JSON.parse(readFileSync(mp, 'utf8')) : { transit: {} };
+    const combined = join(DATA_DIR, 'runtime/combined-build.json.gz');
+    if (existsSync(combined)) {
+      const packed = JSON.parse(gunzipSync(readFileSync(combined)).toString('utf8'));
+      if (packed.manifest === JSON.stringify(manifest!.transit) && packed.file.walkChecksum === walkChecksum) {
+        net = new TransitNetwork(packed.file);
+        return;
+      }
+    }
     const files = Object.values(manifest!.transit).map((t) => JSON.parse(gunzipSync(readFileSync(join(DATA_DIR, 'runtime', t.file))).toString('utf8')) as NetworkFile);
     if (files.length) net = new TransitNetwork(files.length === 1 ? files[0] : merge(files, walk));
     loadError = null;
@@ -59,10 +67,13 @@ function merge(files: NetworkFile[], g: WalkGraph | null): NetworkFile {
     base.stops.walkNode.push(...f.stops.walkNode); base.stops.snap.push(...f.stops.snap);
     base.stops.transfers.push(...f.stops.transfers.map((t) => t.map((v, i) => (i % 3 === 0 ? v + so : v))));
     f.stops.id.forEach(() => feedOf.push(fi));
-    base.routes.push(...f.routes);
+    base.calendarEnd = [base.calendarEnd, f.calendarEnd].filter(Boolean).sort().pop() ?? null;
+    base.calendarStart = [base.calendarStart, f.calendarStart].filter(Boolean).sort()[0] ?? null;
+    base.hasCalendarDates &&= f.hasCalendarDates;
+    base.routes.push(...f.routes.map(r => ({ ...r, agency: f.source.code + ':' + r.agency })));
     base.shapes.push(...f.shapes);
     base.services.push(...f.services);
-    base.agencies.push(...f.agencies);
+    base.agencies.push(...f.agencies.map(a => ({ ...a, id: f.source.code + ':' + a.id })));
     base.patterns.push(...f.patterns.map((p) => ({ ...p, route: p.route + ro, shape: p.shape >= 0 ? p.shape + sho : -1, stops: p.stops.map((s) => s + so),
       tripSvc: p.tripSvc.map((s) => (s >= 0 ? s + svo : -1)) })));
     base.warnings.push(...f.warnings);
